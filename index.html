@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>XAN'S DECKS — DJ School</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#17123B;
+  --panel:#241C55;
+  --panel-deep:#1C1547;
+  --cyan:#35E0FF;
+  --cyan-dim:#1A7C93;
+  --flame:#FF6B2C;
+  --flame-dim:#A03E10;
+  --gold:#FFC53D;
+  --text:#F2EFFF;
+  --muted:#9B93C9;
+  --good:#5DFF9F;
+  --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  font-family:'Nunito',system-ui,sans-serif;
+  background:
+    radial-gradient(1200px 600px at 50% -10%, #2E2470 0%, transparent 60%),
+    var(--night);
+  color:var(--text);
+  min-height:100%;
+  padding:14px 14px 90px;
+  user-select:none;
+}
+h1,h2,.bungee{font-family:'Bungee',cursive;font-weight:400;letter-spacing:.5px}
+
+/* ---------- Header ---------- */
+header{max-width:1060px;margin:0 auto 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header h1{font-size:clamp(1.3rem,4vw,2rem);line-height:1}
+header h1 .a{color:var(--cyan)}
+header h1 .b{color:var(--flame)}
+.star-count{
+  background:var(--panel);border:2px solid #3A2F7E;border-radius:999px;
+  padding:6px 14px;font-weight:900;font-size:1rem;color:var(--gold);
+  display:flex;align-items:center;gap:6px;
+}
+
+/* ---------- Mission banner ---------- */
+#mission{
+  max-width:1060px;margin:0 auto 14px;
+  background:linear-gradient(135deg,#2C2168,#241C55);
+  border:2px solid #3A2F7E;border-radius:var(--radius);
+  padding:12px 16px;display:flex;align-items:center;gap:14px;
+}
+#mission .badge{
+  min-width:52px;height:52px;border-radius:14px;background:var(--panel-deep);
+  display:flex;align-items:center;justify-content:center;font-size:1.6rem;
+  border:2px solid #453A8E;flex-shrink:0;
+}
+#mission .m-title{font-family:'Bungee';font-size:.95rem;color:var(--gold)}
+#mission .m-desc{font-size:.9rem;color:var(--text);font-weight:700;margin-top:2px}
+#mission .m-progress{height:8px;background:#171040;border-radius:99px;margin-top:8px;overflow:hidden}
+#mission .m-progress i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--good),var(--gold));border-radius:99px;transition:width .15s}
+
+/* ---------- Console layout ---------- */
+#console{
+  max-width:1060px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 150px 1fr;gap:14px;align-items:stretch;
+}
+@media (max-width:840px){
+  #console{grid-template-columns:1fr;}
+  #bridge{order:3}
+}
+
+/* ---------- Deck ---------- */
+.deck{
+  background:var(--panel);border-radius:var(--radius);
+  border:2px solid #3A2F7E;padding:14px;
+  display:flex;flex-direction:column;gap:12px;
+  transition:box-shadow .3s;
+}
+.deck.a{--dc:var(--cyan);--dcd:var(--cyan-dim)}
+.deck.b{--dc:var(--flame);--dcd:var(--flame-dim)}
+body.locked .deck{box-shadow:0 0 26px 2px rgba(255,197,61,.35)}
+.deck-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.deck-name{font-family:'Bungee';font-size:1rem;color:var(--dc)}
+select.track{
+  font-family:'Nunito';font-weight:800;font-size:.9rem;
+  background:var(--panel-deep);color:var(--text);
+  border:2px solid var(--dcd);border-radius:12px;padding:8px 10px;max-width:170px;
+}
+.beatrow{display:flex;gap:8px;justify-content:center;padding:4px 0}
+.beatdot{
+  width:22px;height:22px;border-radius:50%;
+  background:var(--panel-deep);border:2px solid var(--dcd);
+  transition:transform .05s;
+}
+.beatdot.on{background:var(--dc);border-color:var(--dc);transform:scale(1.25);box-shadow:0 0 12px var(--dc)}
+body.locked .beatdot.on{background:var(--gold);border-color:var(--gold);box-shadow:0 0 14px var(--gold)}
+
+.bpm-row{display:flex;align-items:center;gap:10px}
+.bpm-display{
+  font-family:'Bungee';font-size:1.5rem;color:var(--dc);
+  background:var(--panel-deep);border-radius:12px;padding:6px 12px;min-width:118px;text-align:center;
+  border:2px solid #171040;
+}
+.bpm-display small{display:block;font-family:'Nunito';font-weight:800;font-size:.6rem;color:var(--muted);letter-spacing:1px}
+.nudge{display:flex;gap:6px;margin-left:auto}
+
+button{
+  font-family:'Nunito';font-weight:900;color:var(--text);
+  border:none;border-radius:14px;cursor:pointer;
+  background:var(--panel-deep);border:2px solid #453A8E;
+  padding:10px 14px;font-size:.95rem;
+  transition:transform .06s, background .2s, border-color .2s;
+}
+button:active{transform:scale(.94)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+.playbtn{
+  font-size:1.15rem;padding:14px;border-radius:16px;width:100%;
+  background:var(--dcd);border-color:var(--dc);
+  font-family:'Bungee';letter-spacing:1px;
+}
+.playbtn.playing{background:var(--dc);color:var(--night)}
+
+.slider-row{display:flex;flex-direction:column;gap:4px}
+.slider-row label{font-size:.75rem;font-weight:900;color:var(--muted);letter-spacing:1.5px;display:flex;justify-content:space-between}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;width:100%;height:34px;background:transparent;
+}
+input[type=range]::-webkit-slider-runnable-track{
+  height:14px;border-radius:99px;background:#171040;border:2px solid #322A6E;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:32px;height:32px;border-radius:50%;
+  background:var(--dc,#fff);border:3px solid var(--night);margin-top:-11px;
+  box-shadow:0 2px 6px rgba(0,0,0,.5);
+}
+input[type=range]::-moz-range-track{height:14px;border-radius:99px;background:#171040;border:2px solid #322A6E}
+input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:var(--dc,#fff);border:3px solid var(--night)}
+.deck input[type=range]::-webkit-slider-thumb{background:var(--dc)}
+.deck input[type=range]::-moz-range-thumb{background:var(--dc)}
+
+.kills{display:flex;gap:8px}
+.kill{flex:1;font-size:.85rem}
+.kill.off{background:#141034;color:var(--muted);border-color:#2A2260;text-decoration:line-through}
+.kill.on{border-color:var(--dc);background:var(--dcd)}
+
+/* ---------- Bridge (centre column) ---------- */
+#bridge{
+  background:var(--panel);border-radius:var(--radius);border:2px solid #3A2F7E;
+  padding:14px 12px;display:flex;flex-direction:column;align-items:center;gap:14px;justify-content:center;
+}
+#locklamp{
+  width:92px;height:92px;border-radius:50%;
+  background:var(--panel-deep);border:4px solid #3A2F7E;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  font-family:'Bungee';font-size:.62rem;color:var(--muted);
+  transition:all .3s;line-height:1.3;padding:6px;
+}
+body.locked #locklamp{
+  background:var(--gold);color:var(--night);border-color:#FFE199;
+  box-shadow:0 0 36px 6px rgba(255,197,61,.55);
+}
+body.matched:not(.locked) #locklamp{border-color:var(--good);color:var(--good)}
+#xf-wrap{width:100%;display:flex;flex-direction:column;gap:4px}
+#xf-wrap .lab{display:flex;justify-content:space-between;font-family:'Bungee';font-size:.7rem}
+#xf-wrap .lab .la{color:var(--cyan)}#xf-wrap .lab .lb{color:var(--flame)}
+#xf::-webkit-slider-thumb{background:var(--text)}
+#xf::-moz-range-thumb{background:var(--text)}
+#bridge .hint{font-size:.7rem;font-weight:800;color:var(--muted);text-align:center}
+
+/* ---------- Missions drawer ---------- */
+#drawer-btn{
+  position:fixed;bottom:14px;left:50%;transform:translateX(-50%);
+  z-index:30;border-radius:999px;padding:12px 22px;font-family:'Bungee';font-size:.8rem;
+  background:var(--panel);border:2px solid var(--gold);color:var(--gold);
+  box-shadow:0 4px 18px rgba(0,0,0,.5);
+}
+#drawer{
+  position:fixed;inset:auto 0 0 0;z-index:40;transform:translateY(105%);transition:transform .3s;
+  background:var(--panel);border-radius:24px 24px 0 0;border:2px solid #453A8E;border-bottom:none;
+  max-width:640px;margin:0 auto;padding:18px;max-height:70vh;overflow:auto;
+}
+#drawer.open{transform:translateY(0)}
+#drawer h2{font-size:1rem;color:var(--gold);margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+#drawer h2 button{font-size:.8rem;padding:6px 12px}
+.mrow{display:flex;gap:10px;align-items:center;padding:9px 6px;border-bottom:1px solid #322A6E;font-weight:800;font-size:.9rem}
+.mrow .st{font-size:1.2rem;width:28px;text-align:center}
+.mrow.done{color:var(--good)}
+.mrow.current{color:var(--gold)}
+.mrow.todo{color:var(--muted)}
+
+/* ---------- Start overlay ---------- */
+#start{
+  position:fixed;inset:0;z-index:100;background:rgba(13,9,38,.92);
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;text-align:center;padding:20px;
+}
+#start h1{font-size:clamp(1.6rem,7vw,3rem)}
+#start p{font-weight:800;color:var(--muted);max-width:420px}
+#start button{
+  font-family:'Bungee';font-size:1.2rem;padding:18px 34px;border-radius:20px;
+  background:linear-gradient(135deg,var(--cyan),var(--flame));color:var(--night);border:none;
+  box-shadow:0 6px 24px rgba(255,107,44,.4);
+}
+
+/* ---------- Celebration ---------- */
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:90}
+#toast{
+  position:fixed;top:14px;left:50%;transform:translate(-50%,-150%);z-index:95;
+  background:var(--gold);color:var(--night);font-family:'Bungee';font-size:.9rem;
+  padding:12px 22px;border-radius:16px;transition:transform .35s;box-shadow:0 6px 22px rgba(0,0,0,.4);
+  text-align:center;max-width:90vw;
+}
+#toast.show{transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<div id="start">
+  <h1><span style="color:var(--cyan)">XAN'S</span> <span style="color:var(--flame)">DECKS</span></h1>
+  <p>Two music decks. One crossfader. Your job: make the beats lock together and blend the tunes like a real DJ.</p>
+  <button id="startbtn">POWER UP 🔊</button>
+</div>
+
+<header>
+  <h1><span class="a">XAN'S</span> <span class="b">DECKS</span></h1>
+  <div class="star-count">⭐ <span id="stars">0</span>/7</div>
+</header>
+
+<div id="mission">
+  <div class="badge" id="m-badge">🎧</div>
+  <div style="flex:1">
+    <div class="m-title" id="m-title">DJ SCHOOL</div>
+    <div class="m-desc" id="m-desc">Loading…</div>
+    <div class="m-progress"><i id="m-bar"></i></div>
+  </div>
+</div>
+
+<div id="console">
+
+  <!-- DECK A -->
+  <section class="deck a" id="deckA">
+    <div class="deck-head">
+      <span class="deck-name">DECK A</span>
+      <select class="track" id="trackA" aria-label="Deck A tune"></select>
+    </div>
+    <div class="beatrow" id="beatsA">
+      <div class="beatdot"></div><div class="beatdot"></div><div class="beatdot"></div><div class="beatdot"></div>
+    </div>
+    <button class="playbtn" id="playA">▶ PLAY</button>
+    <div class="bpm-row">
+      <div class="bpm-display"><span id="bpmA">128.0</span><small>SPEED (BPM)</small></div>
+      <div class="nudge">
+        <button id="nudgeAL" title="Nudge beat earlier">◀ nudge</button>
+        <button id="nudgeAR" title="Nudge beat later">nudge ▶</button>
+      </div>
+    </div>
+    <div class="slider-row">
+      <label><span>SPEED</span><span>slide to change BPM</span></label>
+      <input type="range" id="tempoA" min="118" max="158" step="0.5" value="128">
+    </div>
+    <div class="slider-row">
+      <label><span>LOUDNESS</span></label>
+      <input type="range" id="volA" min="0" max="100" value="90">
+    </div>
+    <div class="kills">
+      <button class="kill on" id="bassA">BASS ✓</button>
+      <button class="kill on" id="highA">SPARKLE ✓</button>
+    </div>
+  </section>
+
+  <!-- BRIDGE -->
+  <section id="bridge">
+    <div id="locklamp">BEAT<br>LOCK</div>
+    <div id="xf-wrap">
+      <div class="lab"><span class="la">A</span><span style="color:var(--muted);font-size:.6rem">CROSSFADER</span><span class="lb">B</span></div>
+      <input type="range" id="xf" min="0" max="100" value="0" aria-label="Crossfader between Deck A and Deck B">
+    </div>
+    <button id="magnet" style="width:100%;border-color:var(--gold);color:var(--gold)">🧲 MAGNET ON</button>
+    <div class="hint">Match the speeds, nudge close, and the magnet grabs the beats!</div>
+  </section>
+
+  <!-- DECK B -->
+  <section class="deck b" id="deckB">
+    <div class="deck-head">
+      <span class="deck-name">DECK B</span>
+      <select class="track" id="trackB" aria-label="Deck B tune"></select>
+    </div>
+    <div class="beatrow" id="beatsB">
+      <div class="beatdot"></div><div class="beatdot"></div><div class="beatdot"></div><div class="beatdot"></div>
+    </div>
+    <button class="playbtn" id="playB">▶ PLAY</button>
+    <div class="bpm-row">
+      <div class="bpm-display"><span id="bpmB">140.0</span><small>SPEED (BPM)</small></div>
+      <div class="nudge">
+        <button id="nudgeBL" title="Nudge beat earlier">◀ nudge</button>
+        <button id="nudgeBR" title="Nudge beat later">nudge ▶</button>
+      </div>
+    </div>
+    <div class="slider-row">
+      <label><span>SPEED</span><span>slide to change BPM</span></label>
+      <input type="range" id="tempoB" min="118" max="158" step="0.5" value="140">
+    </div>
+    <div class="slider-row">
+      <label><span>LOUDNESS</span></label>
+      <input type="range" id="volB" min="0" max="100" value="90">
+    </div>
+    <div class="kills">
+      <button class="kill on" id="bassB">BASS ✓</button>
+      <button class="kill on" id="highB">SPARKLE ✓</button>
+    </div>
+  </section>
+</div>
+
+<button id="drawer-btn">⭐ MISSIONS</button>
+<div id="drawer">
+  <h2>DJ SCHOOL MISSIONS <button id="drawer-close">CLOSE</button></h2>
+  <div id="mlist"></div>
+</div>
+
+<canvas id="confetti"></canvas>
+<div id="toast"></div>
+
+<script>
+"use strict";
+/* ================================================================
+   XAN'S DECKS — a two-deck DJ sandbox with guided missions.
+   All music is synthesised live with the Web Audio API.
+   ================================================================ */
+
+const $ = id => document.getElementById(id);
+const clamp = (v,a,b)=>Math.min(b,Math.max(a,v));
+const m2f = m => 440*Math.pow(2,(m-69)/12);
+
+/* ---------------- Tracks (patterns, not samples) ---------------- */
+/* 16 steps per bar. bass: midi note or 0. stab chords cycle per bar. */
+const TRACKS = [
+  {
+    name:"🚀 Rocket Fuel", bpm:128,
+    bass:[33,0,0,33, 0,0,33,0, 33,0,0,33, 0,33,0,0],
+    stabSteps:[4,12],
+    chords:[[57,60,64],[53,57,60],[55,58,62],[53,57,60]],
+    hatOpen:[2,6,10,14], brightness:1
+  },
+  {
+    name:"⚡ Turbo Bounce", bpm:140,
+    bass:[36,0,36,0, 0,36,0,36, 36,0,36,0, 0,36,39,0],
+    stabSteps:[2,6,10,14],
+    chords:[[60,63,67],[58,62,65],[60,63,67],[62,65,69]],
+    hatOpen:[2,6,10,14], brightness:1.3
+  },
+  {
+    name:"🌟 Hyper Pop Star", bpm:150,
+    bass:[38,0,0,38, 38,0,38,0, 36,0,0,36, 36,0,38,0],
+    stabSteps:[0,4,8,12],
+    chords:[[62,66,69],[64,67,71],[62,66,69],[59,62,66]],
+    hatOpen:[1,3,5,7,9,11,13,15], brightness:1.6
+  },
+  {
+    name:"🌙 Moon Stomper", bpm:124,
+    bass:[31,0,0,0, 31,0,31,0, 31,0,0,0, 34,0,31,0],
+    stabSteps:[6,14],
+    chords:[[55,58,62],[55,58,62],[53,57,60],[51,55,58]],
+    hatOpen:[2,10], brightness:0.8
+  }
+];
+
+/* ---------------- Audio engine ---------------- */
+let ctx=null, master=null, xfA=null, xfB=null;
+
+function makeNoise(){
+  const len = ctx.sampleRate*0.3;
+  const buf = ctx.createBuffer(1,len,ctx.sampleRate);
+  const d = buf.getChannelData(0);
+  for(let i=0;i<len;i++) d[i]=Math.random()*2-1;
+  return buf;
+}
+let NOISE=null;
+
+class Deck{
+  constructor(letter){
+    this.letter=letter;
+    this.playing=false;
+    this.bpm=128;
+    this.step=0; this.bar=0;
+    this.nextTime=0;
+    this.lastBeatTime=0;   // audio-clock time of most recent quarter note
+    this.beatCount=0;
+    this.track=TRACKS[0];
+    this.bassOn=true; this.highOn=true;
+    // node chain: (synth voices) -> pre -> bassEQ -> highEQ -> vol -> xfGain -> master
+    this.pre = ctx.createGain();
+    this.bassEQ = ctx.createBiquadFilter(); this.bassEQ.type="lowshelf"; this.bassEQ.frequency.value=250;
+    this.highEQ = ctx.createBiquadFilter(); this.highEQ.type="highshelf"; this.highEQ.frequency.value=3500;
+    this.vol = ctx.createGain(); this.vol.gain.value=0.9;
+    this.xfGain = ctx.createGain();
+    this.pre.connect(this.bassEQ); this.bassEQ.connect(this.highEQ);
+    this.highEQ.connect(this.vol); this.vol.connect(this.xfGain); this.xfGain.connect(master);
+  }
+  setBass(on){ this.bassOn=on; this.bassEQ.gain.setTargetAtTime(on?0:-30, ctx.currentTime, 0.02); }
+  setHigh(on){ this.highOn=on; this.highEQ.gain.setTargetAtTime(on?0:-24, ctx.currentTime, 0.02); }
+  setVol(v){ this.vol.gain.setTargetAtTime(v, ctx.currentTime, 0.02); }
+  q(){ return 60/this.bpm; }           // seconds per quarter note
+  s16(){ return this.q()/4; }          // seconds per 16th
+  start(){
+    if(this.playing) return;
+    this.playing=true;
+    this.step=0; this.bar=0; this.beatCount=0;
+    this.nextTime = ctx.currentTime + 0.06;
+    this.lastBeatTime = this.nextTime;
+  }
+  stop(){ this.playing=false; }
+  nudge(dir){ // shift phase by 30 ms
+    if(!this.playing) return;
+    const d = dir*0.03;
+    this.nextTime += d; this.lastBeatTime += d;
+  }
+  phase(now){ // 0..1 position within current quarter note
+    if(!this.playing) return null;
+    const p = ((now - this.lastBeatTime)/this.q())%1;
+    return p<0?p+1:p;
+  }
+  schedule(){
+    if(!this.playing) return;
+    while(this.nextTime < ctx.currentTime + 0.14){
+      this.playStep(this.step, this.nextTime);
+      if(this.step%4===0){ this.lastBeatTime=this.nextTime; this.beatCount++; }
+      this.nextTime += this.s16();
+      this.step=(this.step+1)%16;
+      if(this.step===0) this.bar++;
+    }
+  }
+  playStep(st,t){
+    const T=this.track;
+    // KICK: four on the floor
+    if(st%4===0) this.kick(t);
+    // CLAP on beats 2 & 4
+    if(st===4||st===12) this.clap(t);
+    // HATS: closed offbeats, open where the track says
+    if(st%2===0 && st%4!==0) this.hat(t,false);
+    if(T.hatOpen.includes(st)) this.hat(t,true);
+    // BASS
+    const n=T.bass[st];
+    if(n) this.bass(t,n);
+    // CHORD STABS
+    if(T.stabSteps.includes(st)) this.stab(t, T.chords[this.bar % T.chords.length], T.brightness);
+  }
+  kick(t){
+    const o=ctx.createOscillator(), g=ctx.createGain();
+    o.type="sine";
+    o.frequency.setValueAtTime(150,t);
+    o.frequency.exponentialRampToValueAtTime(44,t+0.11);
+    g.gain.setValueAtTime(1.0,t);
+    g.gain.exponentialRampToValueAtTime(0.001,t+0.24);
+    o.connect(g); g.connect(this.pre);
+    o.start(t); o.stop(t+0.26);
+  }
+  clap(t){
+    const s=ctx.createBufferSource(); s.buffer=NOISE;
+    const f=ctx.createBiquadFilter(); f.type="bandpass"; f.frequency.value=1400; f.Q.value=1.4;
+    const g=ctx.createGain();
+    g.gain.setValueAtTime(0.5,t);
+    g.gain.exponentialRampToValueAtTime(0.001,t+0.13);
+    s.connect(f); f.connect(g); g.connect(this.pre);
+    s.start(t); s.stop(t+0.15);
+  }
+  hat(t,open){
+    const s=ctx.createBufferSource(); s.buffer=NOISE;
+    const f=ctx.createBiquadFilter(); f.type="highpass"; f.frequency.value=7500;
+    const g=ctx.createGain();
+    const dur=open?0.14:0.045;
+    g.gain.setValueAtTime(open?0.28:0.2,t);
+    g.gain.exponentialRampToValueAtTime(0.001,t+dur);
+    s.connect(f); f.connect(g); g.connect(this.pre);
+    s.start(t); s.stop(t+dur+0.02);
+  }
+  bass(t,midi){
+    const o=ctx.createOscillator(), g=ctx.createGain(), f=ctx.createBiquadFilter();
+    o.type="sawtooth"; o.frequency.value=m2f(midi);
+    f.type="lowpass"; f.frequency.setValueAtTime(900,t);
+    f.frequency.exponentialRampToValueAtTime(220,t+0.16);
+    g.gain.setValueAtTime(0.4,t);
+    g.gain.exponentialRampToValueAtTime(0.001,t+0.20);
+    o.connect(f); f.connect(g); g.connect(this.pre);
+    o.start(t); o.stop(t+0.22);
+  }
+  stab(t,chord,bright){
+    chord.forEach((midi,i)=>{
+      const o=ctx.createOscillator(), g=ctx.createGain(), f=ctx.createBiquadFilter();
+      o.type="square"; o.frequency.value=m2f(midi)* (i===1?1.002:1); // tiny detune shimmer
+      f.type="lowpass"; f.frequency.value=1800*bright;
+      g.gain.setValueAtTime(0.09,t);
+      g.gain.exponentialRampToValueAtTime(0.001,t+0.16);
+      o.connect(f); f.connect(g); g.connect(this.pre);
+      o.start(t); o.stop(t+0.18);
+    });
+  }
+}
+
+let A=null, B=null;
+
+/* ---------------- Crossfader (equal-power) ---------------- */
+function setXF(v){ // 0 = full A, 100 = full B
+  const x=v/100;
+  A.xfGain.gain.setTargetAtTime(Math.cos(x*Math.PI/2), ctx.currentTime, 0.02);
+  B.xfGain.gain.setTargetAtTime(Math.sin(x*Math.PI/2), ctx.currentTime, 0.02);
+}
+
+/* ---------------- Missions ---------------- */
+const MISSIONS=[
+  { icon:"▶️", title:"POWER UP", desc:"Press PLAY on Deck A to start your first tune.",
+    hold:0, check:s=>s.aPlaying },
+  { icon:"🎶", title:"TWO TUNES AT ONCE", desc:"Now press PLAY on Deck B too. Both decks running!",
+    hold:0, check:s=>s.aPlaying&&s.bPlaying },
+  { icon:"🏎️", title:"SPEED MATCH", desc:"Use the SPEED sliders until both decks show the same BPM. Hold it steady!",
+    hold:3, check:s=>s.aPlaying&&s.bPlaying&&s.bpmMatch },
+  { icon:"🧲", title:"LINE UP THE BEATS", desc:"Speeds matched — now tap NUDGE to push the beats closer. Get close and the magnet grabs them: lamp goes GOLD!",
+    hold:2.5, check:s=>s.locked },
+  { icon:"🌊", title:"THE BIG BLEND", desc:"Keep it locked and slide the crossfader all the way to the other deck. Smooth!",
+    hold:0, check:(s,m)=>{ if(m.side===undefined&&s.bothPlaying){m.side = s.xf<50?"A":"B";}
+      if(m.side&&s.bpmMatch){ return m.side==="A"? s.xf>=88 : s.xf<=12; } return false; } },
+  { icon:"🔊", title:"BASS SWAP", desc:"Turn BASS off on one deck and keep it on the other. Real DJs do this so the basses don't fight!",
+    hold:2, check:s=>s.bothPlaying&&(s.bassA!==s.bassB) },
+  { icon:"🏆", title:"FREESTYLE!", desc:"You know the moves. Pick new tunes, mix for 30 seconds, and the decks are yours forever.",
+    hold:30, check:s=>s.bothPlaying }
+];
+let mIndex=0, mHold=0, mState={}, allDone=false;
+
+function missionUI(){
+  const m=MISSIONS[mIndex];
+  if(allDone){
+    $("m-badge").textContent="🏆";
+    $("m-title").textContent="CERTIFIED DJ";
+    $("m-desc").textContent="Every mission complete. The decks are all yours, DJ Xan!";
+    $("m-bar").style.width="100%";
+    renderList(); // makes sure the seventh star shows!
+    return;
+  }
+  $("m-badge").textContent=m.icon;
+  $("m-title").textContent=`MISSION ${mIndex+1}: ${m.title}`;
+  $("m-desc").textContent=m.desc;
+  renderList();
+}
+function renderList(){
+  const el=$("mlist"); el.innerHTML="";
+  MISSIONS.forEach((m,i)=>{
+    const r=document.createElement("div");
+    const state = i<mIndex||allDone ? "done" : i===mIndex ? "current":"todo";
+    r.className="mrow "+state;
+    r.innerHTML=`<span class="st">${state==="done"?"⭐":state==="current"?"👉":"🔒"}</span><span>${m.title}</span>`;
+    el.appendChild(r);
+  });
+  $("stars").textContent = allDone?7:mIndex;
+}
+
+function toast(msg){
+  const t=$("toast"); t.textContent=msg; t.classList.add("show");
+  setTimeout(()=>t.classList.remove("show"), 2600);
+}
+
+/* success chime */
+function chime(){
+  const notes=[76,80,83,88];
+  notes.forEach((n,i)=>{
+    const t=ctx.currentTime+i*0.09;
+    const o=ctx.createOscillator(),g=ctx.createGain();
+    o.type="triangle"; o.frequency.value=m2f(n);
+    g.gain.setValueAtTime(0.25,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.4);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t+0.45);
+  });
+}
+
+/* confetti */
+const cfx=$("confetti"), cctx=cfx.getContext("2d");
+let parts=[];
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function burst(){
+  if(reduceMotion) return;
+  cfx.width=innerWidth; cfx.height=innerHeight;
+  const cols=["#35E0FF","#FF6B2C","#FFC53D","#5DFF9F"];
+  for(let i=0;i<90;i++){
+    parts.push({x:innerWidth/2,y:innerHeight/3,
+      vx:(Math.random()-0.5)*14,vy:Math.random()*-11-3,
+      g:0.35,s:Math.random()*7+4,c:cols[i%4],r:Math.random()*Math.PI,life:90});
+  }
+}
+function drawConfetti(){
+  if(!parts.length){cctx.clearRect(0,0,cfx.width,cfx.height);return;}
+  cctx.clearRect(0,0,cfx.width,cfx.height);
+  parts.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.r+=0.1;p.life--;
+    cctx.save();cctx.translate(p.x,p.y);cctx.rotate(p.r);
+    cctx.fillStyle=p.c;cctx.fillRect(-p.s/2,-p.s/2,p.s,p.s);cctx.restore();
+  });
+  parts=parts.filter(p=>p.life>0&&p.y<innerHeight+40);
+}
+
+/* ---------------- Main loop ---------------- */
+let magnetOn=true;
+let lastFrame=performance.now();
+function loop(now){
+  const dt=(now-lastFrame)/1000; lastFrame=now;
+  if(ctx){
+    A.schedule(); B.schedule();
+    const t=ctx.currentTime;
+    // MAGNET: when speeds match and beats are close, gently pull Deck B into line
+    if(magnetOn && A.playing && B.playing && Math.abs(A.bpm-B.bpm)<=0.5){
+      const pA0=A.phase(t), pB0=B.phase(t);
+      if(pA0!==null&&pB0!==null){
+        let diff=pB0-pA0;
+        if(diff>0.5)diff-=1; if(diff<-0.5)diff+=1;
+        if(Math.abs(diff)<0.25 && Math.abs(diff)>0.004){
+          const shift=clamp(diff*B.q()*0.25, -0.006, 0.006);
+          B.nextTime+=shift; B.lastBeatTime+=shift;
+        }
+      }
+    }
+    // beat dots
+    updateDots("beatsA",A,t); updateDots("beatsB",B,t);
+    // lock detection
+    const bpmMatch = Math.abs(A.bpm-B.bpm)<=0.5 && A.playing && B.playing;
+    let locked=false;
+    if(bpmMatch){
+      const pA=A.phase(t), pB=B.phase(t);
+      if(pA!==null&&pB!==null){
+        const d=Math.abs(pA-pB);
+        locked = Math.min(d,1-d)<0.09;
+      }
+    }
+    document.body.classList.toggle("matched",bpmMatch);
+    document.body.classList.toggle("locked",locked);
+    // mission state
+    const s={
+      aPlaying:A.playing,bPlaying:B.playing,bothPlaying:A.playing&&B.playing,
+      bpmMatch,locked,xf:+$("xf").value,bassA:A.bassOn,bassB:B.bassOn
+    };
+    if(!allDone){
+      const m=MISSIONS[mIndex];
+      if(m.check(s,mState)){
+        mHold+=dt;
+        const need=m.hold||0.001;
+        $("m-bar").style.width=clamp(mHold/need*100,0,100)+"%";
+        if(mHold>=need){
+          mIndex++; mHold=0; mState={};
+          chime(); burst();
+          if(mIndex>=MISSIONS.length){ allDone=true; toast("🏆 CERTIFIED DJ! ALL MISSIONS COMPLETE!"); }
+          else toast(`⭐ MISSION COMPLETE! Next: ${MISSIONS[mIndex].title}`);
+          missionUI();
+        }
+      } else {
+        mHold=Math.max(0,mHold-dt*2);
+        $("m-bar").style.width=clamp(mHold/((MISSIONS[mIndex].hold||0.001))*100,0,100)+"%";
+      }
+    }
+  }
+  drawConfetti();
+  requestAnimationFrame(loop);
+}
+function updateDots(id,deck,t){
+  const dots=$(id).children;
+  const active = deck.playing ? (deck.beatCount-1)%4 : -1;
+  const p=deck.phase(t);
+  for(let i=0;i<4;i++){
+    dots[i].classList.toggle("on", i===active && p!==null && p<0.35);
+  }
+}
+
+/* ---------------- Wiring ---------------- */
+function fillTracks(sel,defIdx){
+  TRACKS.forEach((tr,i)=>{
+    const o=document.createElement("option");
+    o.value=i;o.textContent=`${tr.name} · ${tr.bpm}`;
+    sel.appendChild(o);
+  });
+  sel.value=defIdx;
+}
+
+function bindDeck(deck, ids){
+  $(ids.play).addEventListener("click",()=>{
+    if(deck.playing){ deck.stop(); $(ids.play).textContent="▶ PLAY"; $(ids.play).classList.remove("playing"); }
+    else { deck.start(); $(ids.play).textContent="⏸ STOP"; $(ids.play).classList.add("playing"); }
+  });
+  $(ids.tempo).addEventListener("input",e=>{
+    deck.bpm=+e.target.value;
+    $(ids.bpm).textContent=deck.bpm.toFixed(1);
+  });
+  $(ids.vol).addEventListener("input",e=>deck.setVol(e.target.value/100));
+  $(ids.track).addEventListener("change",e=>{
+    deck.track=TRACKS[+e.target.value];
+    deck.bpm=deck.track.bpm;
+    $(ids.tempo).value=deck.bpm; $(ids.bpm).textContent=deck.bpm.toFixed(1);
+    deck.bar=0;
+  });
+  $(ids.nl).addEventListener("click",()=>deck.nudge(-1));
+  $(ids.nr).addEventListener("click",()=>deck.nudge(1));
+  $(ids.bass).addEventListener("click",e=>{
+    const on=!deck.bassOn; deck.setBass(on);
+    e.target.className="kill "+(on?"on":"off");
+    e.target.textContent=on?"BASS ✓":"BASS ✗";
+  });
+  $(ids.high).addEventListener("click",e=>{
+    const on=!deck.highOn; deck.setHigh(on);
+    e.target.className="kill "+(on?"on":"off");
+    e.target.textContent=on?"SPARKLE ✓":"SPARKLE ✗";
+  });
+}
+
+$("startbtn").addEventListener("click",()=>{
+  if(ctx) return; // guard: double-taps must not build a second audio engine
+  ctx = new (window.AudioContext||window.webkitAudioContext)();
+  NOISE = makeNoise();
+  master = ctx.createGain(); master.gain.value=0.85;
+  // gentle limiter so a 9-year-old can't blow the speakers
+  const comp = ctx.createDynamicsCompressor();
+  comp.threshold.value=-12; comp.ratio.value=8;
+  master.connect(comp); comp.connect(ctx.destination);
+  A=new Deck("A"); B=new Deck("B");
+  A.track=TRACKS[0]; B.track=TRACKS[1];
+  A.bpm=128; B.bpm=140;
+  setXF(0);
+  bindDeck(A,{play:"playA",tempo:"tempoA",bpm:"bpmA",vol:"volA",track:"trackA",nl:"nudgeAL",nr:"nudgeAR",bass:"bassA",high:"highA"});
+  bindDeck(B,{play:"playB",tempo:"tempoB",bpm:"bpmB",vol:"volB",track:"trackB",nl:"nudgeBL",nr:"nudgeBR",bass:"bassB",high:"highB"});
+  $("xf").addEventListener("input",e=>setXF(+e.target.value));
+  $("start").style.display="none";
+  missionUI();
+});
+
+fillTracks($("trackA"),0);
+fillTracks($("trackB"),1);
+
+$("drawer-btn").addEventListener("click",()=>{$("drawer").classList.add("open");renderList();});
+$("drawer-close").addEventListener("click",()=>$("drawer").classList.remove("open"));
+$("magnet").addEventListener("click",e=>{
+  magnetOn=!magnetOn;
+  e.target.textContent=magnetOn?"🧲 MAGNET ON":"🧲 MAGNET OFF";
+  e.target.style.opacity=magnetOn?"1":"0.45";
+});
+
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
